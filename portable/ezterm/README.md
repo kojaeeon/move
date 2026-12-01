@@ -5,8 +5,9 @@ Press Ctrl+Shift+E in an SSH, CMD or PowerShell tab to open the ezedit command p
 SFTP: right-click a file and choose ezedit to open it in the connected SSH tab.
 SSH terminal: run from an idle shell prompt; pwd prefills the remote folder before you append a file name.
 If UTF-8 decoding fails, confirm ISO-8859-1 in the ezedit prompt to open and save in that encoding.
+Local files: right-click a 7z, ZIP, JAR, WAR or EAR file and choose 압축 풀기… to pick the destination.
 Microsoft Edge WebView2 Runtime must be available on the PC.
 This EXE-only build does not include the optional VcXsrv distribution.
 
-Source commit: 21c1b5711a624fb5fcc7ede316894df13a0b3c56
-Build: https://github.com/kojaeeon/ezTerm/actions/runs/45946910125
+Source commit: ed0bfb24702897378c84cfada3c935fa895b4c7b
+Build: https://github.com/kojaeeon/ezTerm/actions/runs/46558094059
