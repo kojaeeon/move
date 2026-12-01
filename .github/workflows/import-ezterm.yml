@@ -1,8 +1,9 @@
 name: Import ezTerm portable
-# Import the Windows build with ISO-8859-1 support in ezedit.
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
   push:
     branches: [main]
     paths:
@@ -19,24 +20,60 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: portable/ezterm
       - name: Download and verify Windows portable
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          RUN_ID=45946910125
-          gh run watch "$RUN_ID" --repo kojaeeon/ezTerm --exit-status --interval 30
-          gh api "repos/kojaeeon/ezTerm/actions/runs/$RUN_ID" > /tmp/ezterm-run.json
-          SOURCE_SHA=$(jq -er '.head_sha' /tmp/ezterm-run.json)
-          test "$SOURCE_SHA" = '21c1b5711a624fb5fcc7ede316894df13a0b3c56'
+          repo=kojaeeon/ezTerm
+          SOURCE_SHA=$(gh api "repos/$repo/branches/main" --jq '.commit.sha')
+          target=portable/ezterm
+          if grep -Fxq "Source commit: $SOURCE_SHA" "$target/README.md" && sha256sum --check --status "$target/SHA256SUMS"; then
+            echo "Current main is already deployed."
+            exit 0
+          fi
+
+          runs_url="repos/$repo/actions/workflows/windows-exe.yml/runs?branch=main&head_sha=$SOURCE_SHA&per_page=30"
+          runs=$(gh api "$runs_url")
+          RUN_ID=$(jq -r '[.workflow_runs[] | select(.conclusion == "success")][0].id // empty' <<< "$runs")
+          if [[ -z "$RUN_ID" ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+              echo "No successful Windows build yet for $SOURCE_SHA."
+              exit 0
+            fi
+            # A first import or manual retry can start just before the build run appears.
+            for attempt in {1..6}; do
+              RUN_ID=$(jq -r '[.workflow_runs[] | select(.conclusion != "cancelled")][0].id // empty' <<< "$runs")
+              [[ -n "$RUN_ID" ]] && break
+              sleep 10
+              runs=$(gh api "$runs_url")
+            done
+            if [[ -z "$RUN_ID" ]]; then
+              echo "::error::No Windows build for $SOURCE_SHA."
+              exit 1
+            fi
+            gh run watch "$RUN_ID" --repo "$repo" --exit-status --interval 30
+          fi
+          gh api "repos/$repo/actions/runs/$RUN_ID" | jq -e --arg sha "$SOURCE_SHA" '
+            .head_sha == $sha and .head_branch == "main" and .conclusion == "success"
+          ' >/dev/null
           gh api "repos/kojaeeon/ezTerm/actions/runs/$RUN_ID/artifacts" > /tmp/ezterm-artifacts.json
+          jq -e '[.artifacts[] | select(.name == "ezTerm-windows-x64-exe" and .expired == false)]
+            | length == 1' /tmp/ezterm-artifacts.json >/dev/null
           ARTIFACT_ID=$(jq -er '[.artifacts[] | select(.name == "ezTerm-windows-x64-exe" and .expired == false)][0].id' /tmp/ezterm-artifacts.json)
           DIGEST=$(jq -er '[.artifacts[] | select(.name == "ezTerm-windows-x64-exe" and .expired == false)][0].digest' /tmp/ezterm-artifacts.json)
-          gh api "repos/kojaeeon/ezTerm/actions/artifacts/$ARTIFACT_ID/zip" > /tmp/ezterm-portable.zip
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          gh api "repos/$repo/actions/artifacts/$ARTIFACT_ID/zip" > /tmp/ezterm-portable.zip
+          if [[ $(stat -c %s /tmp/ezterm-portable.zip) -ge $((100 * 1024 * 1024)) ]]; then
+            echo "::error::Portable ZIP exceeds the GitHub file size limit."
+            exit 1
+          fi
           echo "${DIGEST#sha256:}  /tmp/ezterm-portable.zip" | sha256sum --check
           unzip -tq /tmp/ezterm-portable.zip
           unzip -Z1 /tmp/ezterm-portable.zip > /tmp/ezterm-portable-files.txt
@@ -54,6 +91,7 @@ jobs:
           SFTP: right-click a file and choose ezedit to open it in the connected SSH tab.
           SSH terminal: run from an idle shell prompt; pwd prefills the remote folder before you append a file name.
           If UTF-8 decoding fails, confirm ISO-8859-1 in the ezedit prompt to open and save in that encoding.
+          Local files: right-click a 7z, ZIP, JAR, WAR or EAR file and choose 압축 풀기… to pick the destination.
           Microsoft Edge WebView2 Runtime must be available on the PC.
           This EXE-only build does not include the optional VcXsrv distribution.
 
@@ -62,6 +100,9 @@ jobs:
           EOF
           echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
       - name: Commit portable
+        if: env.SOURCE_SHA != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -74,4 +115,8 @@ jobs:
           fi
           git commit -m "Update ezTerm portable from $SOURCE_SHA"
           git pull --rebase origin main
+          if [[ $(gh api repos/kojaeeon/ezTerm/branches/main --jq '.commit.sha') != "$SOURCE_SHA" ]]; then
+            echo "ezTerm main advanced. The next import will pick up its build."
+            exit 0
+          fi
           git push origin HEAD:main
