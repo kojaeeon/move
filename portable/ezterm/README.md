@@ -9,5 +9,5 @@ Local files: right-click a 7z, ZIP, JAR, WAR or EAR file and choose 압축 풀�
 Microsoft Edge WebView2 Runtime must be available on the PC.
 This EXE-only build does not include the optional VcXsrv distribution.
 
-Source commit: ed0bfb24702897378c84cfada3c935fa895b4c7b
-Build: https://github.com/kojaeeon/ezTerm/actions/runs/46558094059
+Source commit: d9d39b4ab5ee084fbeaf1cf18ee7b39a05003a3c
+Build: https://github.com/kojaeeon/ezTerm/actions/runs/46795772380
