@@ -92,6 +92,7 @@ jobs:
           SSH terminal: run from an idle shell prompt; pwd prefills the remote folder before you append a file name.
           If UTF-8 decoding fails, confirm ISO-8859-1 in the ezedit prompt to open and save in that encoding.
           Local files: right-click a 7z, ZIP, JAR, WAR or EAR file and choose 압축 풀기… to pick the destination.
+          Local files and SFTP: modification times highlight recently changed files, and known file extensions are color-coded.
           Microsoft Edge WebView2 Runtime must be available on the PC.
           This EXE-only build does not include the optional VcXsrv distribution.
 
