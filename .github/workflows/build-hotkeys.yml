@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: kojaeeon/rust_toy
-          ref: e563df79b18998ea4881518925feb42935eadf38
+          ref: 7cd900e9c3e39f7211a7cc96ab22884d665bca39
           path: rust-toy
           persist-credentials: false
       - name: Test and build Windows x64
@@ -68,7 +68,7 @@ jobs:
           URL dispatch returns immediately. The silent worker has a five-second total deadline.
           See the README inside the ZIP for Korean instructions and legacy notification syntax.
 
-          Source commit: e563df79b18998ea4881518925feb42935eadf38
+          Source commit: 7cd900e9c3e39f7211a7cc96ab22884d665bca39
           Build: https://github.com/kojaeeon/move/actions/runs/${{ github.run_id }}
           '@ | Set-Content -Encoding utf8 portable/hotkeys/README.md
       - name: Commit portable ZIP
