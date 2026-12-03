@@ -1,12 +1,13 @@
 # Portable downloads
 
-## Toy Everything 0.1.0 — Windows x64
+## Toy Everything 0.1.1 — Windows x64
 
-파일명·경로 검색용 Rust 포터블입니다. 압축을 풀고 관리자 PowerShell에서 `--index-ntfs`로 색인한 뒤, 일반 PowerShell에서 `where`로 검색하세요. EXE 옆에 드라이브별 색인이 저장됩니다.
+일반 PowerShell에서 `--index-folder`로 지정 폴더를 색인하고 `where`로 검색하세요. NTFS 볼륨 직접 색인(`--index-ntfs`)만 관리자 권한이 필요합니다. 포터블 색인은 EXE 옆에 저장됩니다.
 
-- [포터블 ZIP 다운로드](portable/everything/toy-everything-0.1.0-windows-x64-portable.zip?raw=1)
-- [SHA-256](portable/everything/toy-everything-0.1.0-windows-x64-portable.zip.sha256)
-- [소스 커밋](https://github.com/kojaeeon/rust_toy/commit/46daa31c082952caa7f357b7e018b9d7f946d12b)
+- [포터블 ZIP 다운로드](portable/everything/toy-everything-0.1.1-windows-x64-portable.zip?raw=1)
+- [SHA-256](portable/everything/toy-everything-0.1.1-windows-x64-portable.zip.sha256)
+- [한글 사용 설명서](portable/everything/README.md)
+- [소스 커밋](https://github.com/kojaeeon/rust_toy/commit/be218257b1d9dda4b243b723b0069f976d3182b7)
 
 ## Logwatch 0.1.4 — Windows x64
 
