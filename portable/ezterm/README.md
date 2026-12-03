@@ -7,8 +7,9 @@ SSH terminal: run from an idle shell prompt; pwd prefills the remote folder befo
 If UTF-8 decoding fails, confirm ISO-8859-1 in the ezedit prompt to open and save in that encoding.
 Local files: right-click a 7z, ZIP, JAR, WAR or EAR file and choose 압축 풀기… to pick the destination.
 Local files and SFTP: modification times highlight recently changed files, and known file extensions are color-coded.
+Scripts: in Edit script or New script, drag the bottom-right corner of Command to resize it vertically.
 Microsoft Edge WebView2 Runtime must be available on the PC.
 This EXE-only build does not include the optional VcXsrv distribution.
 
-Source commit: b736cde2fc56a80f9f183b035c34ad09f760fd0f
-Build: https://github.com/kojaeeon/ezTerm/actions/runs/46987451156
+Source commit: 337c1a000dc36c0a8f998bf57e3beaedc7ef72e5
+Build: https://github.com/kojaeeon/ezTerm/actions/runs/47012217300
