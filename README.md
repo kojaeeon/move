@@ -1,13 +1,14 @@
 # Portable downloads
 
-## Toy Everything 0.1.1 — Windows x64
+## kfind 0.2.0 — Windows x64
 
-일반 PowerShell에서 `--index-folder`로 지정 폴더를 색인하고 `where`로 검색하세요. NTFS 볼륨 직접 색인(`--index-ntfs`)만 관리자 권한이 필요합니다. 포터블 색인은 EXE 옆에 저장됩니다.
+Toy Everything의 새 이름입니다. 일반 PowerShell에서 `--index-folder`로 색인한 뒤 `kfind.exe`를 실행해 검색하세요. `where` CLI 검색도 지원하며, NTFS 직접 색인(`--index-ntfs`)만 관리자 권한이 필요합니다.
 
-- [포터블 ZIP 다운로드](portable/everything/toy-everything-0.1.1-windows-x64-portable.zip?raw=1)
-- [SHA-256](portable/everything/toy-everything-0.1.1-windows-x64-portable.zip.sha256)
-- [한글 사용 설명서](portable/everything/README.md)
-- [소스 커밋](https://github.com/kojaeeon/rust_toy/commit/be218257b1d9dda4b243b723b0069f976d3182b7)
+- [포터블 ZIP 다운로드](portable/kfind/kfind-0.2.0-windows-x64-portable.zip?raw=1)
+- [SHA-256](portable/kfind/kfind-0.2.0-windows-x64-portable.zip.sha256)
+- [한글 사용 설명서](portable/kfind/README.md)
+- [소스 커밋](https://github.com/kojaeeon/rust_toy/commit/aaa389ec3c2967e4f47e3725abef17d6d50d198b)
+- [이전 Toy Everything 0.1.1](portable/everything/README.md)
 
 ## Logwatch 0.1.4 — Windows x64
 
