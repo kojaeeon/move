@@ -1,5 +1,13 @@
 # Portable downloads
 
+## pico-link 0.4.0 · Windows x64
+
+Windows에서 직접 고른 승인 파일 하나를 Pi의 inbox로 보낼 수 있습니다. 기존 Pi → Windows 수신은 유지하고, 역방향은 Pi에서 `--inbox`를 지정해야 켜집니다.
+
+- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.4.0-windows-x64.zip?raw=1)
+- [ZIP 체크섬](portable/pico-link/pico-link-0.4.0-windows-x64.zip.sha256)
+- [Pi와 Pico 업데이트 안내](https://github.com/kojaeeon/kja_pi/blob/main/docs/pico-firmware.md#windows에서-pi-inbox로-보내기-pico-link-040)
+
 ## pico-link 0.3.1 · Windows x64
 
 Pi 웹 등록과 USB 수신 한도를 파일당 99 MB(99,000,000바이트)로 높였습니다. 최신 Pi 앱과 Pico의 `usb_outbox.py`가 필요합니다.
