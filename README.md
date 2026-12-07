@@ -1,5 +1,14 @@
 # Portable downloads
 
+## pico-link 0.3.1 · Windows x64
+
+Pi 웹 등록과 USB 수신 한도를 파일당 99 MB(99,000,000바이트)로 높였습니다. 최신 Pi 앱과 Pico의 `usb_outbox.py`가 필요합니다.
+
+- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.3.1-windows-x64.zip?raw=1)
+- [ZIP 체크섬](portable/pico-link/pico-link-0.3.1-windows-x64.zip.sha256)
+- [Windows 사용법](https://github.com/kojaeeon/rust_toy/tree/main/pico-link)
+- [Pi와 Pico 업데이트 안내](https://github.com/kojaeeon/kja_pi/blob/main/docs/pico-firmware.md#pi에서-등록한-파일-받기-pico-link-031)
+
 ## pico-link 0.3.0 · Windows x64
 
 라즈베리파이의 등록 파일을 Pico USB 데이터 COM으로 받는 시험판입니다. 파일 목록 및 ID 선택, 시작·종료 시각, 진행률·수신 속도를 표시합니다. 파일당 1 MiB까지 받으며 SHA 입력 없이 크기와 CRC32를 확인합니다.
