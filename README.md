@@ -1,11 +1,11 @@
 # Portable downloads
 
-## pico-link 0.1.0 · Windows x64
+## pico-link 0.2.0 · Windows x64
 
-Pico USB 시리얼 포트 목록과 PING/PONG 확인용 도구입니다. 실제 왕복에는 응답을 지원하는 Pico 펌웨어가 필요합니다.
+Pico USB 시리얼 포트 목록과 PING/PONG 확인용 도구입니다. 업데이트된 Pico 펌웨어에서 승인된 파일 하나를 최대 1KB까지 받을 수 있습니다.
 
-- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.1.0-windows-x64.zip?raw=1)
-- [SHA-256](portable/pico-link/pico-link-0.1.0-windows-x64.zip.sha256)
+- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.2.0-windows-x64.zip?raw=1)
+- [SHA-256](portable/pico-link/pico-link-0.2.0-windows-x64.zip.sha256)
 - [사용법](https://github.com/kojaeeon/rust_toy/tree/main/pico-link)
 
 ## kfind 0.2.1 — Windows x64
