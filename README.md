@@ -1,5 +1,14 @@
 # Portable downloads
 
+## pico-link 0.3.0 · Windows x64
+
+라즈베리파이의 등록 파일을 Pico USB 데이터 COM으로 받는 시험판입니다. 파일 목록 및 ID 선택, 시작·종료 시각, 진행률·수신 속도를 표시합니다. 파일당 1 MiB까지 받으며 SHA 입력 없이 크기와 CRC32를 확인합니다.
+
+- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.3.0-windows-x64.zip?raw=1)
+- [ZIP 체크섬](portable/pico-link/pico-link-0.3.0-windows-x64.zip.sha256)
+- [Windows 사용법](https://github.com/kojaeeon/rust_toy/tree/main/pico-link)
+- [Pi와 Pico 설치 안내](https://github.com/kojaeeon/kja_pi/blob/main/docs/pico-firmware.md#pi에서-등록한-파일-받기-pico-link-030)
+
 ## pico-link 0.2.0 · Windows x64
 
 Pico USB 시리얼 포트 목록과 PING/PONG 확인용 도구입니다. 업데이트된 Pico 펌웨어에서 승인된 파일 하나를 최대 1KB까지 받을 수 있습니다.
