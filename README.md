@@ -1,13 +1,14 @@
 # Portable downloads
 
-## kfind 0.2.0 — Windows x64
+## kfind 0.2.1 — Windows x64
 
-Toy Everything의 새 이름입니다. 일반 PowerShell에서 `--index-folder`로 색인한 뒤 `kfind.exe`를 실행해 검색하세요. `where` CLI 검색도 지원하며, NTFS 직접 색인(`--index-ntfs`)만 관리자 권한이 필요합니다.
+Toy Everything의 새 이름입니다. 일반 PowerShell에서 `--index-folder`로 색인한 뒤 `kfind.exe`를 실행해 검색하세요. `where` CLI 검색도 지원하며, NTFS 직접 색인(`--index-ntfs`)만 관리자 권한이 필요합니다. EXE 옆 `kfind.toml`에서 색인·표시 제외 경로를 따로 지정할 수 있습니다.
 
-- [포터블 ZIP 다운로드](portable/kfind/kfind-0.2.0-windows-x64-portable.zip?raw=1)
-- [SHA-256](portable/kfind/kfind-0.2.0-windows-x64-portable.zip.sha256)
+- [포터블 ZIP 다운로드](portable/kfind/kfind-0.2.1-windows-x64-portable.zip?raw=1)
+- [SHA-256](portable/kfind/kfind-0.2.1-windows-x64-portable.zip.sha256)
 - [한글 사용 설명서](portable/kfind/README.md)
-- [소스 커밋](https://github.com/kojaeeon/rust_toy/commit/aaa389ec3c2967e4f47e3725abef17d6d50d198b)
+- [소스 커밋](https://github.com/kojaeeon/rust_toy/commit/d81e5f4795473888bd6aaa1a132bafdaf2d73bce)
+- [이전 kfind 0.2.0](portable/kfind/kfind-0.2.0-windows-x64-portable.zip?raw=1)
 - [이전 Toy Everything 0.1.1](portable/everything/README.md)
 
 ## Logwatch 0.1.4 — Windows x64
