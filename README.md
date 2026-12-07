@@ -1,5 +1,13 @@
 # Portable downloads
 
+## pico-link 0.1.0 · Windows x64
+
+Pico USB 시리얼 포트 목록과 PING/PONG 확인용 도구입니다. 실제 왕복에는 응답을 지원하는 Pico 펌웨어가 필요합니다.
+
+- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.1.0-windows-x64.zip?raw=1)
+- [SHA-256](portable/pico-link/pico-link-0.1.0-windows-x64.zip.sha256)
+- [사용법](https://github.com/kojaeeon/rust_toy/tree/main/pico-link)
+
 ## kfind 0.2.1 — Windows x64
 
 Toy Everything의 새 이름입니다. 일반 PowerShell에서 `--index-folder`로 색인한 뒤 `kfind.exe`를 실행해 검색하세요. `where` CLI 검색도 지원하며, NTFS 직접 색인(`--index-ntfs`)만 관리자 권한이 필요합니다. EXE 옆 `kfind.toml`에서 색인·표시 제외 경로를 따로 지정할 수 있습니다.
