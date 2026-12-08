@@ -8,8 +8,11 @@ If UTF-8 decoding fails, confirm ISO-8859-1 in the ezedit prompt to open and sav
 Local files: right-click a 7z, ZIP, JAR, WAR or EAR file and choose 압축 풀기… to pick the destination.
 Local files and SFTP: modification times highlight recently changed files, and known file extensions are color-coded.
 Scripts: in Edit script or New script, drag the bottom-right corner of Command to resize it vertically.
+Local files and SSH SFTP: right-click a regular file and choose 파일 복제… to create a copy in the same folder without overwriting.
+Local files: right-click and choose ezedit로 열기 to open Helix in the right work area; use :wq to save and return.
+Settings → 키맵: Ctrl+Shift+L toggles the local file explorer by default and can be remapped.
 Microsoft Edge WebView2 Runtime must be available on the PC.
 This EXE-only build does not include the optional VcXsrv distribution.
 
-Source commit: 337c1a000dc36c0a8f998bf57e3beaedc7ef72e5
-Build: https://github.com/kojaeeon/ezTerm/actions/runs/47012217300
+Source commit: 6e9d51906f8a581163bb848ac930d70d9d59941d
+Build: https://github.com/kojaeeon/ezTerm/actions/runs/48056746970
