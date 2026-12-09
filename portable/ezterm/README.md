@@ -11,8 +11,9 @@ Scripts: in Edit script or New script, drag the bottom-right corner of Command t
 Local files and SSH SFTP: right-click a regular file and choose 파일 복제… to create a copy in the same folder without overwriting.
 Local files: right-click and choose ezedit로 열기 to open Helix in the right work area; use :wq to save and return.
 Settings → 키맵: Ctrl+Shift+L toggles the local file explorer by default and can be remapped.
+File comparison: choose 비교 기준으로 지정 on a local file, then 기준 파일과 비교 on an SSH SFTP file. The right work area displays a read-only Rust similar diff.
 Microsoft Edge WebView2 Runtime must be available on the PC.
 This EXE-only build does not include the optional VcXsrv distribution.
 
-Source commit: 6e9d51906f8a581163bb848ac930d70d9d59941d
-Build: https://github.com/kojaeeon/ezTerm/actions/runs/48056746970
+Source commit: 6227c91c460994b131c41bbf3da128073784e245
+Build: https://github.com/kojaeeon/ezTerm/actions/runs/48342289748
