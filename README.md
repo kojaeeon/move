@@ -59,17 +59,13 @@ Java·SQL·XML 로그를 실시간으로 보는 터미널 프로그램입니다.
 - [SHA-256](portable/logwatch/logwatch-0.1.4-windows-x64-portable.zip.sha256)
 - [소스 커밋](https://github.com/kojaeeon/rust_toy/commit/5927cb54fa6f79069e90ae37916472058d9918ca)
 
-## OpenIDEA 0.1.58 — Windows x64
+## OpenIDEA 0.1.59 — Windows x64
 
-아래 분할 파일 2개, SHA-256 파일, 합치기 스크립트를 한 폴더에 저장하세요.
-그 폴더에서 PowerShell을 열고 `./Join-OpenIDEA.ps1`을 실행하면 체크섬을 확인한 뒤 원본 ZIP이 만들어집니다.
-이후 생성된 ZIP을 압축 해제하세요.
+ZIP을 압축 해제한 뒤 OpenIDEA 실행 파일을 실행하세요.
 
-- [분할 파일 1/2](portable/openidea/OpenIDEA_0.1.58_windows_x64_portable.zip.001?raw=1)
-- [분할 파일 2/2](portable/openidea/OpenIDEA_0.1.58_windows_x64_portable.zip.002?raw=1)
-- [Windows 합치기 스크립트](portable/openidea/Join-OpenIDEA.ps1?raw=1)
-- [SHA-256](portable/openidea/OpenIDEA_0.1.58_windows_x64_portable.zip.sha256?raw=1)
-- [공식 릴리스](https://github.com/l0ng-ai/openidea/releases/tag/v0.1.58)
+- [포터블 ZIP 다운로드](portable/openidea/OpenIDEA_0.1.59_windows_x64_portable.zip?raw=1)
+- [SHA-256](portable/openidea/OpenIDEA_0.1.59_windows_x64_portable.zip.sha256?raw=1)
+- [공식 릴리스](https://github.com/l0ng-ai/openidea/releases/tag/v0.1.59)
 
 ## Logwatch 0.1.4 — Linux x64
 
