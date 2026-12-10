@@ -1,0 +1,91 @@
+name: Import Dashboard Windows portable
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-dashboard.yml']
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: import-dashboard
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the tested Dashboard build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=kojaeeon/dashboard
+          source=$(gh api "repos/$repo/branches/main" --jq '.commit.sha')
+          [[ "$source" =~ ^[a-f0-9]{40}$ ]]
+          workflow="repos/$repo/actions/workflows/windows-portable.yml/runs?head_sha=$source&event=push"
+          run_id=''
+          for attempt in {1..6}; do
+            data=$(gh api "$workflow" --jq '.workflow_runs')
+            run_id=$(jq -r '[.[] | select(.conclusion == "success")][0].id // empty' <<< "$data")
+            if [[ -n "$run_id" ]]; then break; fi
+            run_id=$(jq -r '[.[] | select(.status != "completed")][0].id // empty' <<< "$data")
+            if [[ -n "$run_id" ]]; then
+              gh run watch "$run_id" --repo "$repo" --exit-status --interval 15
+              break
+            fi
+            sleep 10
+          done
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$repo/actions/runs/$run_id" | jq -e --arg sha "$source" '
+            .head_sha == $sha and .conclusion == "success" and .path == ".github/workflows/windows-portable.yml" and
+            (.head_branch == "main" or .head_branch == "dashboard-portable-ci")' >/dev/null
+          record=$(gh api "repos/$repo/actions/runs/$run_id/artifacts" | jq -ce '
+            [.artifacts[] | select(.name == "dashboard-windows-x64-portable" and .expired == false)]
+            | if length == 1 then .[0] else error("Expected exactly one artifact") end')
+          id=$(jq -er .id <<< "$record")
+          digest=$(jq -er .digest <<< "$record")
+          [[ "$id" =~ ^[0-9]+$ && "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          gh api "repos/$repo/actions/artifacts/$id/zip" > "$work/artifact.zip"
+          echo "${digest#sha256:}  $work/artifact.zip" | sha256sum --check
+          name=dashboard-windows-x64-portable.zip
+          unzip -p "$work/artifact.zip" "$name" > "$work/$name"
+          declared=$(unzip -p "$work/artifact.zip" "$name.sha256" | awk '{print $1}')
+          [[ "$declared" =~ ^[a-f0-9]{64}$ ]]
+          echo "$declared  $work/$name" | sha256sum --check
+          [[ $(stat -c %s "$work/$name") -lt 104857600 ]]
+          unzip -tq "$work/$name"
+          unzip -Z1 "$work/$name" > "$work/list"
+          for entry in Dashboard.exe config.toml README.md runtime/python.exe runtime/launch.py runtime/app/docs/templates/default.md; do
+            grep -Fx "Dashboard-portable/$entry" "$work/list"
+          done
+          if grep -E '(^|/)(\.env|data/[^/]+|[^/]+\.db(-wal|-shm)?)($|/)' "$work/list" | grep -v '/site-packages/' ; then
+            echo 'Unexpected private data path in archive.' >&2
+            exit 1
+          fi
+          target=portable/dashboard
+          mkdir -p "$target"
+          install -m 0644 "$work/$name" "$target/$name"
+          printf '%s  %s\n' "$declared" "$name" > "$target/$name.sha256"
+          {
+            printf '# Dashboard Windows x64 포터블\n\n'
+            printf 'ZIP을 폴더째 풀고 Dashboard.exe를 실행하세요. WebView2 Runtime이 필요합니다.\n'
+            printf '기존 데이터 사용법은 ZIP 안의 README.md를 참고하세요.\n\n'
+            printf 'Source commit: %s\nBuild: https://github.com/%s/actions/runs/%s\n' "$source" "$repo" "$run_id"
+          } > "$target/README.md"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$target"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish Dashboard Windows portable from $source"
+          git pull --rebase origin main
+          [[ $(gh api "repos/$repo/branches/main" --jq '.commit.sha') == "$source" ]]
+          git push origin HEAD:main
