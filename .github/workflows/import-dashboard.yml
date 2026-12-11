@@ -64,7 +64,7 @@ jobs:
           [[ $(stat -c %s "$work/$name") -lt 104857600 ]]
           unzip -tq "$work/$name"
           unzip -Z1 "$work/$name" > "$work/list"
-          for entry in Dashboard.exe config.toml README.md runtime/python.exe runtime/launch.py runtime/app/docs/templates/default.md; do
+          for entry in Dashboard.exe config.toml README.md runtime/python.exe runtime/launch.py runtime/app/docs/templates/default.md runtime/app/branding/red-dash.ico runtime/app/branding/red-dash.svg; do
             grep -Fx "Dashboard-portable/$entry" "$work/list"
           done
           if grep -E '(^|/)(\.env|data/[^/]+|[^/]+\.db(-wal|-shm)?)($|/)' "$work/list" | grep -v '/site-packages/' ; then
@@ -90,4 +90,3 @@ jobs:
           [[ $(gh api "repos/$repo/branches/main" --jq '.commit.sha') == "$source" ]]
           git push origin HEAD:main
 
-# Refresh the Windows portable with native selection, configurable port and AI Chat jump controls.
