@@ -89,3 +89,5 @@ jobs:
           git pull --rebase origin main
           [[ $(gh api "repos/$repo/branches/main" --jq '.commit.sha') == "$source" ]]
           git push origin HEAD:main
+
+# Refresh the Windows portable after the 20,000-character AI Chat update.

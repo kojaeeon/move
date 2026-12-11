@@ -1,13 +1,13 @@
 # Portable downloads
 
-## pico-link 0.5.1 · Windows x64
+## pico-link 0.5.2 · Windows x64
 
 Pico USB COM을 통한 양방향 파일 전송과 대시보드 AI Chat을 지원합니다.
 
-- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.5.1-windows-x64.zip?raw=1)
-- [ZIP 체크섬](portable/pico-link/pico-link-0.5.1-windows-x64.zip.sha256)
+- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.5.2-windows-x64.zip?raw=1)
+- [ZIP 체크섬](portable/pico-link/pico-link-0.5.2-windows-x64.zip.sha256)
 - [Windows 사용법](https://github.com/kojaeeon/rust_toy/tree/main/pico-link)
-- [Pi와 Pico 설정 안내](https://github.com/kojaeeon/kja_pi/blob/243216a327fc62fac140a64c8b7f6332a17f02d2/docs/pico-firmware.md#windows-대시보드-ai-chat-pico-link-051)
+- [Pi와 Pico 설정 안내](portable/pico-link/README.md)
 
 ## kfind 0.2.1 — Windows x64
 
