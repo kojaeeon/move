@@ -1,0 +1,64 @@
+name: Publish Java Analyzer Windows portable
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-java-analyzer.yml']
+permissions:
+  contents: write
+concurrency:
+  group: publish-java-analyzer
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: portable/java-analyzer
+      - name: Verify and publish the unchanged upstream Windows x64 ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=portable/java-analyzer
+          dst=java-analyzer-v0.3.24-windows-x64.zip
+          digest=65ae45fa1dde8bcf364cc6b3ffb8d55354e376c36cebc0e7db628e40630462b6
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          curl -fsSL --retry 2 --max-time 60 https://github.com/l0ng-ai/java-analyzer/releases/download/v0.3.24/java-analyzer-windows-x86_64.zip -o "$work/$dst"
+          printf '%s  %s\n' "$digest" "$work/$dst" | sha256sum --check
+          unzip -tq "$work/$dst"
+          python3 - "$work/$dst" <<'PY'
+          import struct, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              assert archive.namelist() == ['java-analyzer.exe'], archive.namelist()
+              data = archive.read('java-analyzer.exe')
+              offset = struct.unpack_from('<I', data, 0x3c)[0]
+              assert data[:2] == b'MZ' and data[offset:offset + 4] == b'PE\0\0'
+              assert struct.unpack_from('<H', data, offset + 4)[0] == 0x8664
+          PY
+          mkdir -p "$target"
+          install -m 0644 "$work/$dst" "$target/$dst"
+          printf '%s  %s\n' "$digest" "$dst" > "$target/$dst.sha256"
+          curl -fsSL --retry 2 --max-time 30 https://www.apache.org/licenses/LICENSE-2.0.txt -o "$target/LICENSE-APACHE-2.0.txt"
+          cat > "$target/README.md" <<'GUIDE'
+          # Java Analyzer v0.3.24 (Windows x64)
+
+          이 ZIP은 l0ng-ai/java-analyzer의 공식 Windows x64 ZIP 원본입니다. ZIP 해시와 EXE의 x64 형식을 검증했습니다.
+
+          1. ZIP을 풀어 java-analyzer.exe를 원하는 폴더에 둡니다. 설치 프로그램과 관리자 권한은 필요 없습니다.
+          2. OpenIDEA의 Settings → Languages & Frameworks → Language Servers → java-analyzer → Executable → Path에서 EXE의 전체 경로를 지정합니다.
+          3. 해당 Java 프로젝트에서 java-analyzer를 활성화하고 Java 파일의 상태가 Running인지 확인합니다. 같은 모듈을 jdtls가 계속 담당하면 디버깅에 기존 java-debug가 쓰일 수 있습니다. 새 어댑터를 시험할 때만 해당 워크스페이스에서 jdtls를 끈 뒤 다시 연결하고, 기존 설정으로 돌아가려면 jdtls를 켭니다.
+          4. 기존 WildFly 디버그 세션은 Disconnect로 끊고 같은 호스트와 포트로 다시 연결합니다. 배포 JAR이나 WildFly 설정은 변경하지 않습니다.
+
+          공식 바이너리 및 소스: https://github.com/l0ng-ai/java-analyzer/releases/tag/v0.3.24
+          라이선스: upstream Rust workspace는 MIT OR Apache-2.0을 선언합니다. Apache-2.0 사본을 동봉합니다.
+          GUIDE
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$target"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish official Java Analyzer v0.3.24 Windows x64 ZIP'
+          git pull --rebase origin main
+          git push origin HEAD:main
