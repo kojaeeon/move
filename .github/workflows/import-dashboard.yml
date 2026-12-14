@@ -70,6 +70,11 @@ jobs:
           unzip -p "$work/$name" Dashboard-portable/runtime/app/menu.py > "$work/dashboard-menu.py"
           grep -Fq "unfold_less" "$work/dashboard-menu.py"
           grep -Fq "unfold_more" "$work/dashboard-menu.py"
+          unzip -p "$work/$name" Dashboard-portable/runtime/app/ai_chat/client.py > "$work/ai-chat-client.py"
+          grep -Fq "def launcher(self):" "$work/ai-chat-client.py"
+          grep -Fq "'-jar'" "$work/ai-chat-client.py"
+          unzip -p "$work/$name" Dashboard-portable/runtime/app/pages/ai_chat.py > "$work/ai-chat-page.py"
+          grep -Fq "Java 실행 경로" "$work/ai-chat-page.py"
           if grep -E '(^|/)(\.env|data/[^/]+|[^/]+\.db(-wal|-shm)?)($|/)' "$work/list" | grep -v '/site-packages/' ; then
             echo 'Unexpected private data path in archive.' >&2
             exit 1
