@@ -75,6 +75,12 @@ jobs:
           grep -Fq "'-jar'" "$work/ai-chat-client.py"
           unzip -p "$work/$name" Dashboard-portable/runtime/app/pages/ai_chat.py > "$work/ai-chat-page.py"
           grep -Fq "Java 실행 경로" "$work/ai-chat-page.py"
+          for module in local_tools_ui local_catalog local_documents; do
+            grep -Fx "Dashboard-portable/runtime/app/ai_chat/$module.py" "$work/list"
+          done
+          unzip -p "$work/$name" Dashboard-portable/runtime/app/ai_chat/local_tools_ui.py > "$work/local-tools-ui.py"
+          grep -Fq 'DB CRUD 예시' "$work/local-tools-ui.py"
+          grep -Fq '/문서찾기' "$work/local-tools-ui.py"
           if grep -E '(^|/)(\.env|data/[^/]+|[^/]+\.db(-wal|-shm)?)($|/)' "$work/list" | grep -v '/site-packages/' ; then
             echo 'Unexpected private data path in archive.' >&2
             exit 1
@@ -86,6 +92,7 @@ jobs:
           {
             printf '# Dashboard Windows x64 포터블\n\n'
             printf 'ZIP을 폴더째 풀고 Dashboard.exe를 실행하세요. WebView2 Runtime이 필요합니다.\n'
+            printf 'AI Chat → 로컬 도구: /crud 또는 /문서찾기 검색어. 두 명령은 외부 AI로 전송되지 않습니다.\n'
             printf '기존 데이터 사용법은 ZIP 안의 README.md를 참고하세요.\n\n'
             printf 'Source commit: %s\nBuild: https://github.com/%s/actions/runs/%s\n' "$source" "$repo" "$run_id"
           } > "$target/README.md"
