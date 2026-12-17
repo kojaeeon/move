@@ -8,6 +8,6 @@
 2. Pico의 기존 `usb_outbox.py`를 백업하고 [최신 파일로 교체](https://github.com/kojaeeon/kja_pi/blob/cc7b8d38380cd8c7965e66cdd9252ce8532b28b8/docs/pl5-wire.md)합니다. 새 COM이나 UF2 재설치는 필요 없습니다.
 3. ZIP을 풀어 Dashboard에 PicoLink 0.6.3 EXE 경로와 기존 데이터 COM을 지정합니다. 대화 확인만 할 때 PC 명령 수신과 `telegram-watch`는 필요 없습니다.
 
-기존 파일 전송·AI·Work 자동 알림·Script 신호는 유지됩니다. [Windows 소스](https://github.com/kojaeeon/rust_toy/commit/58326e21f9cf1d4e6f3fe47550a94ebf4a04eda2) · [이전 0.6.2 ZIP](pico-link-0.6.2-windows-x64.zip?raw=1)
+기존 파일 전송·AI·Work 자동 알림·Script 신호는 유지됩니다. [Windows 소스](https://github.com/kojaeeon/rust_toy/commit/58326e21f9cf1d4e6f3fe47550a94ebf4a04eda2)
 
 Windows x64 빌드와 ZIP 검증은 완료했습니다. 운영 Pi·실물 COM·실제 텔레그램은 미검증입니다. Dashboard ZIP은 이 배포에 포함되지 않습니다.

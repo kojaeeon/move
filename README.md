@@ -1,11 +1,11 @@
 # Portable downloads
 
-## pico-link 0.5.2 · Windows x64
+## pico-link 0.6.3 · Windows x64
 
-Pico USB COM을 통한 양방향 파일 전송과 대시보드 AI Chat을 지원합니다.
+Pico USB COM을 통한 양방향 파일 전송, Dashboard AI Chat과 Work 텔레그램 대화를 지원합니다.
 
-- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.5.2-windows-x64.zip?raw=1)
-- [ZIP 체크섬](portable/pico-link/pico-link-0.5.2-windows-x64.zip.sha256)
+- [포터블 ZIP 다운로드](portable/pico-link/pico-link-0.6.3-windows-x64.zip?raw=1)
+- [ZIP 체크섬](portable/pico-link/pico-link-0.6.3-windows-x64.zip.sha256)
 - [Windows 사용법](https://github.com/kojaeeon/rust_toy/tree/main/pico-link)
 - [Pi와 Pico 설정 안내](portable/pico-link/README.md)
 
