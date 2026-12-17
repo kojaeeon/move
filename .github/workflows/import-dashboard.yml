@@ -46,6 +46,10 @@ jobs:
           gh api "repos/$repo/actions/runs/$run_id" | jq -e --arg sha "$source" '
             .head_sha == $sha and .conclusion == "success" and .path == ".github/workflows/windows-portable.yml" and
             (.head_branch == "main" or .head_branch == "dashboard-portable-ci")' >/dev/null
+          # Require the related Windows scenario checks for this exact source.
+          gh api "repos/$repo/actions/workflows/pi-scenario-smoke.yml/runs?head_sha=$source&event=push" | jq -e --arg sha "$source" '
+            [.workflow_runs[] | select(.head_sha == $sha and .head_branch == "main")]
+            | sort_by(.id) | last | .conclusion == "success"' >/dev/null
           record=$(gh api "repos/$repo/actions/runs/$run_id/artifacts" | jq -ce '
             [.artifacts[] | select(.name == "dashboard-windows-x64-portable" and .expired == false)]
             | if length == 1 then .[0] else error("Expected exactly one artifact") end')
@@ -75,7 +79,7 @@ jobs:
           grep -Fq "'-jar'" "$work/ai-chat-client.py"
           unzip -p "$work/$name" Dashboard-portable/runtime/app/pages/ai_chat.py > "$work/ai-chat-page.py"
           grep -Fq "Java 실행 경로" "$work/ai-chat-page.py"
-          for module in local_tools_ui local_catalog local_documents; do
+          for module in local_tools_ui local_catalog local_documents scenario_draft scenario_ui; do
             grep -Fx "Dashboard-portable/runtime/app/ai_chat/$module.py" "$work/list"
           done
           unzip -p "$work/$name" Dashboard-portable/runtime/app/ai_chat/local_tools_ui.py > "$work/local-tools-ui.py"
