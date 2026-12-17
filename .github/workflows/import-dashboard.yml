@@ -31,7 +31,7 @@ jobs:
           [[ "$source" =~ ^[a-f0-9]{40}$ ]]
           workflow="repos/$repo/actions/workflows/windows-portable.yml/runs?head_sha=$source&event=push"
           run_id=''
-          for attempt in {1..6}; do
+          for attempt in {1..30}; do
             data=$(gh api "$workflow" --jq '.workflow_runs')
             run_id=$(jq -r '[.[] | select(.conclusion == "success")][0].id // empty' <<< "$data")
             if [[ -n "$run_id" ]]; then break; fi
@@ -84,6 +84,9 @@ jobs:
           grep -Fx "Dashboard-portable/runtime/app/ai_chat/catalog_export.py" "$work/list"
           grep -Fq 'CSV 내보내기' "$work/local-tools-ui.py"
           grep -Fq 'Markdown 내보내기' "$work/local-tools-ui.py"
+          for module in metadata_picker extra_vo; do
+            grep -Fx "Dashboard-portable/runtime/app/codegen/$module.py" "$work/list"
+          done
           if grep -E '(^|/)(\.env|data/[^/]+|[^/]+\.db(-wal|-shm)?)($|/)' "$work/list" | grep -v '/site-packages/' ; then
             echo 'Unexpected private data path in archive.' >&2
             exit 1
@@ -97,6 +100,7 @@ jobs:
             printf 'ZIP을 폴더째 풀고 Dashboard.exe를 실행하세요. WebView2 Runtime이 필요합니다.\n'
             printf 'AI Chat → 로컬 도구: /crud 또는 /문서찾기 검색어. 두 명령은 외부 AI로 전송되지 않습니다.\n'
             printf 'DB 메타: 컬럼명·설명 필터, 컬럼명/표 복사, CSV/Markdown 내보내기를 지원합니다.\n'
+            printf 'Code Gen: 업무 DB 또는 SQLite에 저장한 메타 스냅샷을 사용하고 추가 VO를 생성할 수 있습니다.\n'
             printf '기존 데이터 사용법은 ZIP 안의 README.md를 참고하세요.\n\n'
             printf 'Source commit: %s\nBuild: https://github.com/%s/actions/runs/%s\n' "$source" "$repo" "$run_id"
           } > "$target/README.md"
