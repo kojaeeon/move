@@ -20,6 +20,9 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Re-runs must start from the current deployment, not the old trigger commit.
+          ref: main
       - name: Verify and publish the tested Dashboard build
         env:
           GH_TOKEN: ${{ github.token }}
