@@ -8,5 +8,5 @@ Work → 텔레그램 열기: 최신 100건 조회, 직접 입력한 텍스트 �
 Script: Python/BAT/CMD/PS1 로컬 실행과 확인 후 처리하는 신호 대기함.
 기존 데이터 사용법은 ZIP 안의 README.md를 참고하세요.
 
-Source commit: 9b0561ca5a565959c43b32b32dbce4a539f41f9a
-Build: https://github.com/kojaeeon/dashboard/actions/runs/50094939974
+Source commit: ef23422d45c471fa93422b49d54b36067f8fbfa5
+Build: https://github.com/kojaeeon/dashboard/actions/runs/50173145453
