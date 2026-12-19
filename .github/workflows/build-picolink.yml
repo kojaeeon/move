@@ -1,0 +1,78 @@
+name: Build PicoLink 0.6.5 Windows portable
+on:
+  push:
+    branches: [build-picolink-065]
+permissions:
+  contents: write
+concurrency:
+  group: picolink-portable
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 14
+    env:
+      RUSTFLAGS: '-C target-feature=+crt-static'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: kojaeeon/rust_toy
+          ref: be70f6320e41860bee502a0991b47f48eddae758
+          path: rust-toy
+          persist-credentials: false
+      - name: Test and build Windows x64
+        working-directory: rust-toy/pico-link
+        shell: pwsh
+        run: |
+          cargo test --locked --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --locked --release --target x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package and verify
+        shell: pwsh
+        run: |
+          $stage = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'picolink-stage')
+          $verify = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'picolink-verify')
+          $dir = 'portable/pico-link'
+          $name = 'pico-link-0.6.5-windows-x64.zip'
+          if (Test-Path "$dir/$name") { throw 'This version is already published.' }
+          Copy-Item 'rust-toy/pico-link/target/x86_64-pc-windows-msvc/release/pico-link.exe' $stage
+          Copy-Item 'rust-toy/pico-link/README.md' $stage
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath "$dir/$name"
+          Expand-Archive -LiteralPath "$dir/$name" -DestinationPath $verify
+          foreach ($file in 'pico-link.exe', 'README.md') {
+            if ((Get-FileHash (Join-Path $stage $file)).Hash -ne (Get-FileHash (Join-Path $verify $file)).Hash) { throw "ZIP validation failed: $file" }
+          }
+          $binary = Join-Path $verify 'pico-link.exe'
+          $helpText = @(& $binary --help)
+          if ($LASTEXITCODE -ne 0 -or $helpText[0] -ne 'pico-link 0.6.5 (Windows Pico outbox)' -or "$helpText" -notmatch 'pico-link send') { throw 'Windows help smoke test failed.' }
+          $versionText = @(& $binary --version)
+          if ($LASTEXITCODE -ne 0 -or $versionText.Count -ne 1 -or $versionText[0] -ne 'pico-link 0.6.5') { throw 'Windows version smoke test failed.' }
+          $hash = (Get-FileHash -Algorithm SHA256 "$dir/$name").Hash.ToLowerInvariant()
+          "$hash  $name" | Set-Content -Encoding ascii "$dir/$name.sha256"
+          @'
+          # PicoLink Windows x64 포터블
+
+          - [0.6.5 ZIP](pico-link-0.6.5-windows-x64.zip?raw=1) · [SHA-256](pico-link-0.6.5-windows-x64.zip.sha256): 64 KiB 규격의 Pico 펌웨어·Pi 서비스용.
+          - [0.6.3 ZIP](pico-link-0.6.3-windows-x64.zip?raw=1): 기존 4 KiB 규격 장치용.
+
+          0.6.5는 도움말 첫 줄과 --version에 버전을 표시합니다. 64 KiB 송신 규격은 0.6.4 그대로입니다.
+          Pi→PC 수신과 파일당 200 MB 제한, 텔레그램 기능은 그대로입니다.
+          Windows 테스트와 EXE 실행 확인 완료. 실물 COM 속도는 미측정입니다.
+
+          Source commit: be70f6320e41860bee502a0991b47f48eddae758
+          '@ | Set-Content -Encoding utf8 "$dir/README.md"
+      - name: Publish ZIP to move
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- portable/pico-link/README.md portable/pico-link/pico-link-0.6.5-windows-x64.zip portable/pico-link/pico-link-0.6.5-windows-x64.zip.sha256
+          git commit -m 'Publish PicoLink 0.6.5 Windows x64 portable'
+          git pull --rebase origin main
+          git push origin HEAD:main
