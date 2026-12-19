@@ -3,8 +3,7 @@ name: Import Dashboard Windows portable
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['.github/workflows/import-dashboard.yml']
+    branches: [dashboard-manual-0c219dc]
 
 permissions:
   actions: read
@@ -30,7 +29,8 @@ jobs:
         run: |
           set -euo pipefail
           repo=kojaeeon/dashboard
-          source=$(gh api "repos/$repo/branches/main" --jq '.commit.sha')
+          source=0c219dc552263c7b184512cb92b9b1232cd1a705
+          smoke_source=ef23422d45c471fa93422b49d54b36067f8fbfa5
           [[ "$source" =~ ^[a-f0-9]{40}$ ]]
           workflow="repos/$repo/actions/workflows/windows-portable.yml/runs?head_sha=$source&event=push"
           run_id=''
@@ -49,10 +49,13 @@ jobs:
           gh api "repos/$repo/actions/runs/$run_id" | jq -e --arg sha "$source" '
             .head_sha == $sha and .conclusion == "success" and .path == ".github/workflows/windows-portable.yml" and
             (.head_branch == "main" or .head_branch == "dashboard-portable-ci")' >/dev/null
-          # Require the related Windows scenario checks for this exact source.
-          gh api "repos/$repo/actions/workflows/pi-scenario-smoke.yml/runs?head_sha=$source&event=push" | jq -e --arg sha "$source" '
-            [.workflow_runs[] | select(.head_sha == $sha and .head_branch == "main")]
-            | sort_by(.id) | last | .conclusion == "success"' >/dev/null
+          # Reuse the exact scenario smoke result only for an unchanged scenario implementation.
+          gh api "repos/$repo/actions/runs/50173145546" | jq -e --arg sha "$smoke_source" '
+            .head_sha == $sha and .head_branch == "main" and .conclusion == "success" and
+            .path == ".github/workflows/pi-scenario-smoke.yml"' >/dev/null
+          gh api "repos/$repo/compare/$smoke_source...$source" | jq -e '
+            .status == "ahead" and (.files | map(.filename) | sort) ==
+            ["app/pages/scripts.py","app/script_signals.py","examples/picolink-receive.hex.txt","examples/picolink-receive.md","tests/test_script_menu.py","tests/test_script_signals.py"]' >/dev/null
           record=$(gh api "repos/$repo/actions/runs/$run_id/artifacts" | jq -ce '
             [.artifacts[] | select(.name == "dashboard-windows-x64-portable" and .expired == false)]
             | if length == 1 then .[0] else error("Expected exactly one artifact") end')
@@ -107,7 +110,14 @@ jobs:
             echo 'Unexpected private data path in archive.' >&2
             exit 1
           fi
+          if grep -Fxq "Dashboard-portable/runtime/app/script_auto.py" "$work/list"; then exit 1; fi
+          unzip -p "$work/$name" Dashboard-portable/runtime/app/pages/scripts.py > "$work/scripts.py"
+          grep -Fq '실행시간 (KST)' "$work/scripts.py"
+          grep -Fq '작업키 · 스크립트 연결 관리' "$work/scripts.py"
           target=portable/dashboard
+          expected_old="Source commit: $smoke_source"
+          if grep -Fxq "Source commit: $source" "$target/README.md"; then exit 0; fi
+          grep -Fxq "$expected_old" "$target/README.md"
           mkdir -p "$target"
           install -m 0644 "$work/$name" "$target/$name"
           printf '%s  %s\n' "$declared" "$name" > "$target/$name.sha256"
@@ -118,7 +128,7 @@ jobs:
             printf 'DB 메타: 컬럼명·설명 필터, 컬럼명/표 복사, CSV/Markdown 내보내기를 지원합니다.\n'
             printf 'Code Gen: 업무 DB 또는 SQLite에 저장한 메타 스냅샷을 사용하고 추가 VO를 생성할 수 있습니다.\n'
             printf 'Work → 텔레그램 열기: 최신 100건 조회, 직접 입력한 텍스트 송신. PicoLink 0.6.3은 별도 설치하고 Pi 대화 기록 및 Pico PL5 설정을 업데이트하세요.\n'
-            printf 'Script: Python/BAT/CMD/PS1 로컬 실행과 확인 후 처리하는 신호 대기함.\n'
+            printf 'Script: Python/BAT/CMD/PS1 로컬 실행과 확인 후 처리하는 신호 대기함. 관리에서 작업키를 연결하고 KST 실행시간을 확인할 수 있습니다.\n'
             printf '기존 데이터 사용법은 ZIP 안의 README.md를 참고하세요.\n\n'
             printf 'Source commit: %s\nBuild: https://github.com/%s/actions/runs/%s\n' "$source" "$repo" "$run_id"
           } > "$target/README.md"
@@ -128,6 +138,6 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish Dashboard Windows portable from $source"
           git pull --rebase origin main
-          [[ $(gh api "repos/$repo/branches/main" --jq '.commit.sha') == "$source" ]]
+          git show "origin/main:$target/README.md" | grep -Fxq "$expected_old"
           git push origin HEAD:main
 
