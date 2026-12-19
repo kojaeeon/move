@@ -1,13 +1,10 @@
-# PicoLink 0.6.3 · Windows x64
+# PicoLink Windows x64 포터블
 
-[포터블 ZIP](pico-link-0.6.3-windows-x64.zip?raw=1) · [SHA-256](pico-link-0.6.3-windows-x64.zip.sha256)
+- [0.6.4 ZIP](pico-link-0.6.4-windows-x64.zip?raw=1) · [SHA-256](pico-link-0.6.4-windows-x64.zip.sha256): 64 KiB 규격의 Pico 펌웨어·Pi 서비스용.
+- [0.6.3 ZIP](pico-link-0.6.3-windows-x64.zip?raw=1): 기존 4 KiB 규격 장치용.
 
-[Dashboard Work 텔레그램 대화창](https://github.com/kojaeeon/dashboard/commit/1c706a19976f09ddf73f81413504796bcc99193d)에서 필요할 때만 최근 100건을 읽고 직접 쓴 텍스트를 보낼 수 있습니다. Windows는 봇 토큰을 쓰거나 인터넷에 직접 접속하지 않고 기존 PL5 데이터 COM을 사용합니다. `QUEUED`는 Pi 접수이며 텔레그램 최종 발송이 아닙니다.
+0.6.4는 PC→Pi 파일 송신과 PL4 AI 요청의 ACK 간격을 64 KiB로 맞춥니다.
+Pi→PC 수신과 파일당 200 MB 제한, 텔레그램 기능은 그대로입니다.
+Windows 테스트와 EXE 실행 확인 완료. 실물 COM 속도는 미측정입니다.
 
-1. [Pi 중계·대화 기록 설정](https://github.com/kojaeeon/kja_pi/blob/cc7b8d38380cd8c7965e66cdd9252ce8532b28b8/docs/telegram-relay.md)대로 Pi 웹에서 `KJA_TELEGRAM_CHAT_HISTORY=1`을 설정합니다. 기본 OFF이며 설정 이후 기록만 표시합니다.
-2. Pico의 기존 `usb_outbox.py`를 백업하고 [최신 파일로 교체](https://github.com/kojaeeon/kja_pi/blob/cc7b8d38380cd8c7965e66cdd9252ce8532b28b8/docs/pl5-wire.md)합니다. 새 COM이나 UF2 재설치는 필요 없습니다.
-3. ZIP을 풀어 Dashboard에 PicoLink 0.6.3 EXE 경로와 기존 데이터 COM을 지정합니다. 대화 확인만 할 때 PC 명령 수신과 `telegram-watch`는 필요 없습니다.
-
-기존 파일 전송·AI·Work 자동 알림·Script 신호는 유지됩니다. [Windows 소스](https://github.com/kojaeeon/rust_toy/commit/58326e21f9cf1d4e6f3fe47550a94ebf4a04eda2)
-
-Windows x64 빌드와 ZIP 검증은 완료했습니다. 운영 Pi·실물 COM·실제 텔레그램은 미검증입니다. Dashboard ZIP은 이 배포에 포함되지 않습니다.
+Source commit: fff5a2ba08c681f5620badba73a13ce91456e74f
