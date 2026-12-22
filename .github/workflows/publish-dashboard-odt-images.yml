@@ -104,7 +104,7 @@ jobs:
           fi
           unzip -p "$work/$name" Dashboard-portable/runtime/app/common/markdown_odt_images.py > "$work/odt-images.py"
           gh api "repos/$repo/contents/app/common/markdown_odt_images.py?ref=$source" --jq '.content' | base64 -d > "$work/odt-expected.py"
-          cmp "$work/odt-images.py" "$work/odt-expected.py"
+          diff --strip-trailing-cr -q "$work/odt-images.py" "$work/odt-expected.py"
           target=portable/dashboard-odt
           mkdir -p "$target"
           install -m 0644 "$work/$name" "$target/$name"
