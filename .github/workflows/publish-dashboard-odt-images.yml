@@ -128,3 +128,5 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
+
+# One-build publication; the regular Dashboard ZIP stays unchanged.
