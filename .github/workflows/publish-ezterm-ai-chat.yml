@@ -107,3 +107,5 @@ jobs:
             exit 0
           fi
           git push origin HEAD:main
+
+# Publish only this verified build.
