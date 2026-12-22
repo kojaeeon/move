@@ -13,11 +13,11 @@ SSH SFTP: select files and press Ctrl+C, then open the destination folder on the
 Local files: select regular files, then Ctrl+C and Ctrl+V in another local folder. Name conflicts can be skipped or renamed; Windows Explorer clipboard has its own menu.
 Local files and connected SSH SFTP: drag regular files between the panes to upload or download. Existing names are skipped, not overwritten.
 Local files: right-click and choose ezedit로 열기 to open Helix in the right work area; use :wq to save and return.
-Settings → 키맵: Ctrl+Shift+L toggles the local file explorer by default and can be remapped.
+Settings → 키맵: Ctrl+Shift+L toggles Local files. AI Chat and Scripts menu keys are individually assignable (suggested Ctrl+Shift+A / Ctrl+Shift+S); they start unassigned. Colliding script keys are rejected.
+AI Chat: explicitly attach selected SSH, CMD or PowerShell text; supported read-only code actions require user review.
 File comparison: choose 비교 기준으로 지정 on a local file, then 기준 파일과 비교 on an SSH SFTP file. The right work area displays a read-only Rust similar diff.
-AI Chat: attach selected text explicitly from SSH, CMD or PowerShell; reviewed actions only run supported read-only commands.
 Microsoft Edge WebView2 Runtime must be available on the PC.
 This EXE-only build does not include the optional VcXsrv distribution.
 
-Source commit: 0e06cac75aed1bb1d11a60607adb14535ec2a937
-Build: https://github.com/kojaeeon/ezTerm/actions/runs/50928878628
+Source commit: 9a8652a0cdc568485a4ccb6e25f3b7b3091a86f5
+Build: https://github.com/kojaeeon/ezTerm/actions/runs/51016290521
